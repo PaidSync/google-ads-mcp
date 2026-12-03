@@ -145,7 +145,7 @@ Install PaidSync from Plugins in ChatGPT, sign in, then ask "Connect my Google A
 
 ### What is the best MCP server for Google Ads?
 
-It depends on the job. For self-hosting, read access and asset or label changes, [Google's official server]({GOOGLE_OFFICIAL}) is free and open source. For a hosted server that also changes campaigns, budgets, bids and keywords and covers other ad platforms in the same chat, PaidSync is built for that. Compare the tool lists against the tasks you actually run.
+It depends on the job. For self-hosting, read access and asset or label changes, [Google's official server](https://github.com/googleads/google-ads-mcp) is free and open source. For a hosted server that also changes campaigns, budgets, bids and keywords and covers other ad platforms in the same chat, PaidSync is built for that. Compare the tool lists against the tasks you actually run.
 
 ### Do I need a Google Ads developer token?
 
