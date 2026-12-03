@@ -1,56 +1,53 @@
 # Claude Code setup
 
-PaidSync is a hosted remote MCP server. There is nothing to install and nothing to build. You add one URL.
+PaidSync is a hosted remote MCP server. There is nothing to install and no key to paste.
 
-## 1. Get your key
-
-Sign up at [paidsync.ai/signup](https://paidsync.ai/signup?plan=free). Free plan is 15 tasks a month, no card required. Copy your MCP URL from [paidsync.ai/dashboard](https://paidsync.ai/dashboard). It looks like `https://mcp.paidsync.ai/mcp?key=YOUR_API_KEY`.
-
-## 2. Add the server
+## 1. Add the server
 
 ```bash
-claude mcp add paidsync https://mcp.paidsync.ai/mcp?key=YOUR_API_KEY
+claude mcp add --transport http paidsync https://mcp.paidsync.ai/mcp
 ```
 
-To make it available in every project instead of just this one, add the user scope flag.
+That registers the server for the current project. Add `--scope user` to make it available in every project.
 
-```bash
-claude mcp add --scope user paidsync https://mcp.paidsync.ai/mcp?key=YOUR_API_KEY
-```
+## 2. Sign in
 
-## 3. Verify
+Start a session, type `/mcp`, pick `paidsync` and sign in with your PaidSync login in the browser window that opens. Claude Code stores the OAuth token for you. New to PaidSync? Continue with Google creates the account; for email and password, sign up at [paidsync.ai/signup](https://paidsync.ai/signup) first.
+
+## 3. Check it
 
 ```bash
 claude mcp list
 ```
 
-You should see `paidsync` with a connected status. For the full record including the URL and transport:
-
-```bash
-claude mcp get paidsync
-```
-
-Then verify from inside Claude Code. Start a session, type `/mcp`, and confirm `paidsync` is listed. Now run the real check, which is a live call:
+Then, inside a session:
 
 ```
-Call paidsync_context with include_tools ['google_ads'] and tell me the active customer, the connected platforms, and how many Google Ads tools came back.
+List my Google Ads accounts and show last 7 days spend by campaign.
 ```
-
-A healthy connection returns your active Google Ads customer, the list of platforms you have connected, and the grouped Google Ads catalog. That is 1 task against your quota.
 
 ## 4. Connect Google Ads
 
-If `paidsync_context` returns no Google Ads customer, the MCP link is fine but the ad account is not connected yet. Ask for it in chat.
+If the assistant finds no Google Ads account, the MCP link works but the ad account is not connected yet. Ask:
 
 ```
-Connect my Google Ads account.
+Connect my Google Ads
 ```
 
-Then follow the OAuth link, and after that run `list_google_ads_customers` and `set_google_ads_customer` to pick the account you want active.
+Open the link it returns and sign in on the platform's own screen.
+
+## Headless runs
+
+For runs where nobody can sign in, send a PaidSync API key in a header, never in the URL, where it would end up in logs:
+
+```bash
+claude mcp add --transport http paidsync https://mcp.paidsync.ai/mcp --header "Authorization: Bearer $PAIDSYNC_API_KEY"
+```
+
+Applying a change to Google Ads still requires the OAuth sign-in. On other platforms a key can apply changes too, so treat it like a password and prefer OAuth.
 
 ## Troubleshooting
 
-- **`paidsync` missing from `claude mcp list`.** The add command ran in a different directory and used local scope. Re-run it with `--scope user`.
-- **Connected but no tools.** Expected. PaidSync deliberately exposes meta-tools, not 133 raw schemas. Call `paidsync_context` first, then `paidsync_exec`.
-- **401 or key errors.** The key in the URL is wrong or rotated. Copy it again from the dashboard, then `claude mcp remove paidsync` and add it back.
-- **Quota errors.** Free plan is 15 tasks a month. Every tool call is one task. Plans at [paidsync.ai/pricing](https://paidsync.ai/pricing).
+- **`paidsync` missing from `claude mcp list`.** The add command ran in another directory with local scope. Run it again with `--scope user`.
+- **Only a few tools listed.** Expected. PaidSync lists a starter set. `paidsync_context` returns the full grouped catalog and `paidsync_tool_detail` gives a tool's exact arguments.
+- **Sign-in loop or 401.** Type `/mcp`, pick `paidsync` and sign in again.
