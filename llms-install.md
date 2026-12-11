@@ -2,7 +2,7 @@
 
 Instructions for an AI agent that is setting this server up for a user.
 
-PaidSync's hosted Google Ads MCP server: 150+ Google Ads tools, part of 630+ tools across 14 platforms on one connection.
+PaidSync's hosted Google Ads MCP server: 150+ Google Ads tools, part of 630+ tools across 14 platforms on one connection. Free for 100 tasks a month with no card.
 
 ## Server
 

@@ -1,7 +1,7 @@
-# Google Ads MCP server (hosted)
+# Google Ads MCP server for Claude, ChatGPT, Cursor and Codex (hosted by PaidSync)
 
 Connect Google Ads to Claude, ChatGPT, Cursor, Codex or any MCP client, and let the assistant read your reports and make the changes you approve.
-This repo documents PaidSync's hosted Google Ads MCP server: 150+ Google Ads tools on one address, `https://mcp.paidsync.ai/mcp`, with no Google Cloud project, developer token or code to run.
+This repo documents PaidSync's hosted Google Ads MCP server: 150+ Google Ads tools on one address, `https://mcp.paidsync.ai/mcp`, with no Google Cloud project, developer token or code to run. Free for 100 tasks a month with no card. This repo holds the setup, configs and examples; the server is hosted and its source is not published here.
 
 ## Quickstart
 
@@ -78,6 +78,8 @@ In any chat, ask "Connect my Google Ads". The assistant replies with a link to t
 
 Ready-made config files are in [`examples/`](./examples).
 
+Setup trouble (sign-in loops, a missing account, 0 tools)? See [TROUBLESHOOTING.md](https://github.com/PaidSync/paidsync-mcp/blob/main/TROUBLESHOOTING.md). What each platform needs on its side (Google Ads, Meta, LinkedIn, GA4): [docs/connect-platforms.md](https://github.com/PaidSync/paidsync-mcp/blob/main/docs/connect-platforms.md).
+
 ## Five prompts to try
 
 1. "Where did my Google Ads waste money in the last 30 days, and how much could I recover?" (`get_wasted_spend_report`)
@@ -119,19 +121,20 @@ Checks vary by tool. Most campaign creates and updates preview first; some confi
 
 ## How it compares with Google's official server
 
-Google publishes a free, open-source [Google Ads MCP server](https://github.com/googleads/google-ads-mcp) (Apache-2.0) that you run yourself. Its README, read on 3 December 2026, lists seven tools: three that read (`search_search` for GAQL queries, `metadata_get_resource_metadata`, `customers_list_accessible_customers`) and four that change assets and labels (`assets_create_asset`, `assets_upload_video_asset`, `labels_manage_labels`, `labels_manage_label_associations`), each behind a propose-and-confirm step with a checksum. It needs a Google Cloud project with the Google Ads API enabled and either Application Default Credentials or its OAuth proxy. Google's local pipx setup needs Python 3.11+; its repository also documents container and HTTP deployment.
+Google publishes a free, open-source [Google Ads MCP server](https://github.com/googleads/google-ads-mcp) (Apache-2.0) that you run yourself. Its README, read on 11 December 2026, lists nine tools: three that read (`search_search` for GAQL queries, `metadata_get_resource_metadata`, `customers_list_accessible_customers`) and six that change things (`assets_create_asset`, `assets_upload_video_asset`, `labels_manage_labels`, `labels_manage_label_associations`, `criteria_manage_negative_keywords`, `criteria_manage_shared_negative_sets`), each behind a propose-and-confirm step with a checksum. [Google's MCP server page](https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server) says it cannot create, modify, pause or enable campaigns, ad groups, ads, budgets or bids. It needs a Google Cloud project with the Google Ads API enabled and Application Default Credentials (or an OAuth client for its HTTP deployment). Google documents it for Gemini CLI, Antigravity, Claude, ChatGPT, Codex, Claude Code, Cursor and VS Code.
 
 | | Google's official server | PaidSync (this repo) |
 |---|---|---|
 | Hosting | You run it (local stdio or your own HTTP deployment) | Hosted, one URL |
 | Source | Open source, Apache-2.0 | Server source not published |
-| Google Ads tools | 7 (3 read, 4 asset and label changes) | 150+ |
-| Campaign, budget, bid and keyword changes | Not in its tool list | Yes, with dry run and confirmation |
+| Google Ads tools | 9 (3 read, 6 that change assets, labels and negative keywords) | 150+ |
+| Campaign, ad group, ad, budget and bid changes | Not supported, per Google's page | Yes, with dry run and confirmation |
+| Negative keywords | Yes, including shared negative lists | Yes, with dry run |
 | Setup | Google Cloud project and credentials, then local pipx, a container or an HTTP deployment | Sign in with OAuth |
 | Other ad platforms | Google Ads only | 14 platforms on one connection |
-| Cost | Free | Free plan, then paid plans ([pricing](https://paidsync.ai/pricing)) |
+| Cost | Free | Free for 100 tasks a month with no card, then paid plans ([pricing](https://paidsync.ai/pricing)) |
 
-Pick Google's server if you want to host the code yourself, keep tokens in your own project, and mainly read data or manage assets and labels. Pick PaidSync if you want a hosted server that changes campaigns, budgets, bids and keywords, or covers more than Google Ads.
+Pick Google's server if you want to host the code yourself, keep tokens in your own project, and mainly read data or manage assets, labels and negative keywords. Pick PaidSync if you want a hosted server that changes campaigns, budgets, bids and keywords, or covers more than Google Ads.
 
 ## FAQ
 
@@ -145,7 +148,7 @@ Install PaidSync from Plugins in ChatGPT, sign in, then ask "Connect my Google A
 
 ### What is the best MCP server for Google Ads?
 
-It depends on the job. For self-hosting, read access and asset or label changes, [Google's official server](https://github.com/googleads/google-ads-mcp) is free and open source. For a hosted server that also changes campaigns, budgets, bids and keywords and covers other ad platforms in the same chat, PaidSync is built for that. Compare the tool lists against the tasks you actually run.
+It depends on the job. For self-hosting, read access and asset, label or negative keyword changes, [Google's official server](https://github.com/googleads/google-ads-mcp) is free and open source. For a hosted server that also changes campaigns, budgets, bids and keywords and covers other ad platforms in the same chat, PaidSync is built for that. Compare the tool lists against the tasks you actually run.
 
 ### Do I need a Google Ads developer token?
 
@@ -162,10 +165,10 @@ Yes. Sign in with the Google login that opens the manager account, then list and
 ## Where the numbers come from
 
 - 150+ Google Ads tools: [paidsync.ai/google-ads-mcp](https://paidsync.ai/google-ads-mcp) and [paidsync.ai/capability-matrix.json](https://paidsync.ai/capability-matrix.json).
-- 630+ tools across 14 platforms: the live server count, as shown on [paidsync.ai/google-ads-mcp](https://paidsync.ai/google-ads-mcp).
+- 630+ tools across 14 platforms: tools that call an ad or analytics platform's API, from [paidsync.ai/capability-matrix.json](https://paidsync.ai/capability-matrix.json) (636 on 11 December 2026). The server's own catalog also holds account, helper and cross-platform tools, so `paidsync_context` lists more.
 - Google's official server: its [README](https://github.com/googleads/google-ads-mcp#available-tools) and [Google's MCP server page](https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server).
 
-Checked on 3 December 2026. The catalog changes as tools ship. `paidsync_context` returns the live list, and it wins if this file disagrees.
+Checked on 11 December 2026. The catalog changes as tools ship. `paidsync_context` returns the live list, and it wins if this file disagrees.
 
 More setup guides: [Claude](https://paidsync.ai/connect/google-ads-to-claude), [ChatGPT](https://paidsync.ai/connect/google-ads-to-chatgpt), [Claude Code](https://paidsync.ai/connect/google-ads-to-claude-code), [Cursor](https://paidsync.ai/connect/ads-to-cursor), [Codex](https://paidsync.ai/connect/ads-to-codex). Product page: [paidsync.ai/google-ads-mcp](https://paidsync.ai/google-ads-mcp).
 
