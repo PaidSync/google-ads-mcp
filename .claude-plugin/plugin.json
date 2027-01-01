@@ -1,0 +1,24 @@
+{
+  "name": "paidsync-google-ads",
+  "displayName": "Google Ads MCP by PaidSync.ai",
+  "version": "1.0.0",
+  "description": "Adds the hosted Google Ads address of PaidSync to Claude Code: wasted spend, search terms, Quality Score and GAQL reports, plus campaigns, budgets, keywords and ads that are previewed before they change.",
+  "author": {
+    "name": "PaidSync",
+    "email": "support@paidsync.ai",
+    "url": "https://paidsync.ai"
+  },
+  "homepage": "https://paidsync.ai/google-ads-mcp",
+  "repository": "https://github.com/PaidSync/google-ads-mcp",
+  "license": "MIT",
+  "keywords": [
+    "google-ads",
+    "ppc",
+    "search-terms",
+    "keywords",
+    "performance-max",
+    "mcc",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://paidsync.ai/privacy"
+}

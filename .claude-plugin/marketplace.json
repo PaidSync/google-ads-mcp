@@ -1,0 +1,17 @@
+{
+  "name": "paidsync-google-ads-mcp",
+  "description": "Google Ads tools for Claude Code from the MCP server PaidSync.ai hosts for that platform alone.",
+  "owner": {
+    "name": "PaidSync",
+    "email": "support@paidsync.ai",
+    "url": "https://paidsync.ai"
+  },
+  "plugins": [
+    {
+      "name": "paidsync-google-ads",
+      "source": "./",
+      "description": "Adds the hosted Google Ads address of PaidSync to Claude Code: wasted spend, search terms, Quality Score and GAQL reports, plus campaigns, budgets, keywords and ads that are previewed before they change.",
+      "category": "marketing"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "paidsync-google-ads",
+  "version": "1.0.0",
+  "description": "Adds the hosted Google Ads address of PaidSync to Gemini CLI: wasted spend, search terms, Quality Score and GAQL reports, plus campaigns, budgets, keywords and ads that are previewed before they change.",
+  "mcpServers": {
+    "paidsync-google-ads": {
+      "type": "http",
+      "url": "https://mcp.paidsync.ai/mcp/google-ads"
+    }
+  }
+}
