@@ -48,7 +48,7 @@ We review weekly. Most pull requests get merged or get feedback within 7 days.
 - Prompts must be paste-ready and must only use tool names listed in [`docs/tools.md`](./docs/tools.md).
 - Specific beats vague. "Pause ad groups with CPA above $50 and fewer than 5 conversions in 30 days" beats "pause underperformers".
 - Never claim a number the product does not hit. Tool counts and platform counts change, so link to [`docs/tools.md`](./docs/tools.md) rather than adding another figure in prose.
-- No claims about other people's products. Competitor tool counts, prices, and feature gaps go on [paidsync.ai/vs](https://paidsync.ai/vs/google-ads-mcp), where they carry a check date, not in this repo.
+- A statement about another server needs a link to that server's own page and the date you read it. Prices and rankings of other products do not belong here.
 
 ## Checklist when a count changes
 

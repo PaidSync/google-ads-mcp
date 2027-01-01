@@ -104,8 +104,6 @@ Google publishes a free, open-source [Google Ads MCP server](https://github.com/
 | Where the tokens are | With you | With PaidSync, encrypted, in the United States |
 | Cost | Free | A free plan, no card, then paid plans ([pricing](https://paidsync.ai/pricing)) |
 
-Pick Google's server if you want to host the code yourself, keep tokens in your own project, and mainly read data or manage assets, labels and negative keywords. Pick this one if you want a hosted server that also changes campaigns, budgets, bids and keywords.
-
 ## Questions
 
 ### Which Google Ads MCP server should I use?

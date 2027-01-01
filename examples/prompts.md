@@ -1,6 +1,6 @@
 # Google Ads prompts
 
-Paste these into Claude, Claude Code, Cursor, Codex or any MCP client once the Google Ads address of PaidSync is connected. In ChatGPT this address lists reports and few or no change tools.
+Paste these into Claude, Claude Code, Cursor, Codex or any MCP client once the Google Ads address of PaidSync is connected. In ChatGPT this address lists reports and two change tools, for a paused Search campaign.
 
 ## 1. Find wasted spend
 
