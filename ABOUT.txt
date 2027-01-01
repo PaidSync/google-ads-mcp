@@ -1,0 +1,8 @@
+About:
+Google Ads MCP server hosted by PaidSync.ai for Claude, Cursor, Codex and ChatGPT. 150 tools for reports, campaigns, budgets and keywords, with a preview before each change.
+
+Topics:
+google-ads, google-ads-api, google-ads-mcp, ppc, ppc-automation, manager-account, mcc, mcp, mcp-server, model-context-protocol, ai-agents, paidsync, claude, claude-code, chatgpt, codex, cursor, gemini, gemini-cli-extension
+
+Homepage:
+https://paidsync.ai/google-ads-mcp?utm_source=github&utm_medium=repo&utm_campaign=google-ads-mcp

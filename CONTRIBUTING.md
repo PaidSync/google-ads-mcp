@@ -1,6 +1,6 @@
 # Contributing
 
-The Google Ads MCP server itself is hosted at [mcp.paidsync.ai](https://mcp.paidsync.ai/mcp) and runs as a managed service, so there is no server source in this repo. This repo is the developer entry point. The docs, the client configs in [`examples/`](./examples), the prompt library, and the tool catalog are what live here, and all of them are open to contributions.
+The Google Ads MCP server itself is hosted at `https://mcp.paidsync.ai/mcp/google-ads` and runs as a managed service, so there is no server source in this repo. This repo is the developer entry point. The docs, the client configs in [`examples/`](./examples), the prompt library, and the tool reference in [`docs/tools.md`](./docs/tools.md) are what live here, and all of them are open to contributions.
 
 ## Report a tool bug
 
@@ -8,10 +8,10 @@ A tool bug is any Google Ads tool that errors, returns the wrong data, ignores a
 
 [Open an issue](https://github.com/PaidSync/google-ads-mcp/issues/new) with:
 
-1. **The tool name.** For example `get_search_terms_report`. Get the exact name from `paidsync_context({ include_tools: ['google_ads'] })`.
+1. **The tool name.** For example `get_search_terms_report`. The exact names are in [`docs/tools.md`](./docs/tools.md).
 2. **The arguments you passed.** Redact the customer ID if you prefer, but keep the shape.
 3. **What you expected and what you got.** Paste the error text verbatim if there was one.
-4. **The client.** Claude Desktop, Claude Code, ChatGPT, Cursor, Windsurf, or another MCP client, and the date and time of the call so we can find it in the server logs.
+4. **The client.** Claude Desktop, Claude Code, ChatGPT, Cursor, Codex, or another MCP client, and the date and time of the call so we can find it in the server logs.
 
 Never paste your API key, an OAuth token, or a customer match upload into an issue. Anything with a key in it goes to support@paidsync.ai instead.
 
@@ -19,7 +19,7 @@ If the account is live and money is moving, email support@paidsync.ai directly r
 
 ## Request a tool
 
-Google Ads has a large API surface and not all of it is exposed yet. Ask for what is missing.
+Google Ads has a large API surface and not all of it is exposed yet. Another 55 change tools are on the main address, `https://mcp.paidsync.ai/mcp`, so check there first. Then ask for what is missing.
 
 [Open an issue](https://github.com/PaidSync/google-ads-mcp/issues/new) titled `Tool request` and cover:
 
@@ -45,20 +45,18 @@ We review weekly. Most pull requests get merged or get feedback within 7 days.
 
 - Plain English. No "supercharge", no "unleash", no "game-changer".
 - No em dashes. Use commas, periods, or rewrite the sentence.
-- Prompts must be paste-ready and must only use tool names that exist in the live catalog. Check with `paidsync_context` before you submit.
+- Prompts must be paste-ready and must only use tool names listed in [`docs/tools.md`](./docs/tools.md).
 - Specific beats vague. "Pause ad groups with CPA above $50 and fewer than 5 conversions in 30 days" beats "pause underperformers".
-- Never claim a number the product does not hit. Tool counts and platform counts change, so link to the catalog rather than hardcoding a figure in prose.
-- No claims about other people's products. Competitor tool counts, prices, and feature gaps go on [paidsync.ai/vs](https://paidsync.ai/vs/google-ads-mcp), where they carry a check date, not in this repo.
+- Never claim a number the product does not hit. Tool counts and platform counts change, so link to [`docs/tools.md`](./docs/tools.md) rather than adding another figure in prose.
+- A statement about another server needs a link to that server's own page and the date you read it. Prices and rankings of other products do not belong here.
 
-## Checklist when a count or a price changes
+## Checklist when a count changes
 
-Some counts are still written out in the docs, so they can drift. If you change one, change all of them in the same pull request:
+Counts live in `docs/tools.md`, `README.md` and `llms-install.md`. If you change one, change all of them in the same pull request, with the date you counted. Compare against the tool list your client shows for `https://mcp.paidsync.ai/mcp/google-ads`. Plan limits and prices are not written here; link to [paidsync.ai/pricing](https://paidsync.ai/pricing).
 
-1. `README.md`, the opening paragraph, the "First call" section, the platform table, and the pricing table.
-2. `llms-install.md`, the "What this server gives you" section.
-3. Run `paidsync_context({ include_tools: '*' })` and compare the per-platform numbers against the tables before you open the pull request.
-4. Pricing comes from [paidsync.ai/pricing](https://paidsync.ai/pricing). Retired plans never go back in.
-5. Update the "last synced" date under the platform table.
+## server.json
+
+`server.json` describes this address for MCP directories. The copy published to the MCP Registry is `servers/google-ads/server.json` in [PaidSync/paidsync-mcp](https://github.com/PaidSync/paidsync-mcp/tree/main/servers/google-ads). Change both together, so one address never appears under two names.
 
 ## Out of scope
 
