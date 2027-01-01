@@ -34,7 +34,7 @@ More: [examples/prompts.md](./examples/prompts.md).
 - A new Search campaign starts paused and Search-only (search partners and Display off).
 - Removing a campaign, ad group or ad is permanent. Pause it if you may want it back.
 - Keyword Planner ideas (`research_keywords`) return nothing on new or unfunded Google Ads accounts.
-- Change history covers the last 30 days, because Google keeps no more.
+- Change history covers the last 30 days; Google Ads shows two years.
 - Reports need read access, changes Standard or Admin access in Google Ads.
 - An API key (headless use) can read, but applying a Google Ads change needs the OAuth sign-in.
 

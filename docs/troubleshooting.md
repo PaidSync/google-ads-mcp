@@ -28,7 +28,7 @@ Google's Keyword Planner gives `research_keywords` nothing on new or unfunded ac
 
 ## The change history stops
 
-It covers the last 30 days. Google keeps no more.
+It covers the last 30 days, which is what Google gives connected tools. For older changes, open Change history in Google Ads: it goes back two years.
 
 ## Every tool shows up twice
 

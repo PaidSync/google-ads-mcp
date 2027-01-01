@@ -55,7 +55,7 @@ Kind: `read` changes nothing. `change` writes to the platform. `connection` sign
 | `diagnose_google_zero_delivery` | read |  | Explains why a campaign, ad group or ad is not delivering, from the status Google reports at each level. |
 | `get_bid_target_recommendation` | read |  | Reads 90 days of conversions and says whether Target CPA or Target ROAS fits. |
 | `list_recommendations` | read |  | Lists Google's own recommendations for the account. |
-| `get_change_history` | read |  | Who changed what and when; Google keeps the last 30 days. |
+| `get_change_history` | read |  | Who changed what and when, in the last 30 days. |
 
 ## Policy checks
 
