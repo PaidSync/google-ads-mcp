@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "paidsync": {
-      "url": "https://mcp.paidsync.ai/mcp"
+    "paidsync-google-ads": {
+      "url": "https://mcp.paidsync.ai/mcp/google-ads"
     }
   }
 }

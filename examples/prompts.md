@@ -1,8 +1,6 @@
 # Google Ads prompts
 
-Paste these into Claude, ChatGPT, Cursor, Codex or any MCP client once PaidSync is connected.
-
-Most prompts below that change something preview first and wait for your confirmation. Checks vary by tool: some configuration and upload tools apply on the first call, so read the tool's notes before you approve.
+Paste these into Claude, Claude Code, Cursor, Codex or any MCP client once the Google Ads address of PaidSync is connected. In ChatGPT this address lists reports and few or no change tools.
 
 ## 1. Find wasted spend
 
@@ -31,7 +29,7 @@ Tools: `analyze_search_term_ngrams`, `add_negative_keywords`
 ## 4. Budget pacing
 
 ```
-Am I on track to spend my monthly Google Ads budget? Name the campaigns running over or under.
+My monthly Google Ads budget is $5,000. Am I on track, and where will the month end?
 ```
 
 Tools: `get_budget_pacing`
@@ -50,15 +48,15 @@ Tools: `run_account_audit`
 Preview raising the daily budget of my best campaign to $80. Do not apply it yet.
 ```
 
-Tools: `update_campaign_budget`
+Tools: `get_campaign_performance`, `update_campaign_budget`
 
-## 7. Tracking health
+## 7. Tracking check
 
 ```
-Is conversion tracking healthy on my Google Ads account? Flag anything spending with zero conversions and tell me if Enhanced Conversions is on.
+Which conversion actions are primary on my Google Ads account, and is enhanced conversions on?
 ```
 
-Tools: `get_conversion_tracking_status`, `get_enhanced_conversions_status`
+Tools: `list_conversion_actions`, `get_enhanced_conversions_status`
 
 ## 8. Quality Score
 
@@ -68,13 +66,13 @@ Show my keywords with a Quality Score below 5 in the campaigns that spend the mo
 
 Tools: `get_quality_score_report`
 
-## 9. Cross-platform view
+## 9. What changed
 
 ```
-Compare spend, CPA and ROAS for Google Ads, Meta and LinkedIn over the last 30 days.
+Who changed what in my Google Ads account in the last 14 days?
 ```
 
-Tools: `get_cross_platform_performance`
+Tools: `get_change_history`
 
 ## 10. Pick an account
 
@@ -84,4 +82,4 @@ List my Google Ads accounts, then switch to the one named Outlet.
 
 Tools: `list_accounts`, `set_active_account`
 
-Tool names come from the PaidSync tool pages on paidsync.ai. `paidsync_context` returns the live catalog.
+Every tool named here is described in [docs/tools.md](../docs/tools.md).

@@ -1,12 +1,18 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
-  "name": "ai.paidsync/google-ads-mcp",
-  "description": "Run Google Ads from any AI assistant. 150+ Google Ads tools, campaign changes with dry run, MCC accounts.",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.PaidSync/google-ads",
+  "title": "Google Ads by PaidSync.ai",
+  "description": "Google Ads: reports, search terms and audits, plus campaigns, budgets, keywords and ads to edit.",
   "version": "1.0.0",
+  "websiteUrl": "https://paidsync.ai/google-ads-mcp",
+  "repository": {
+    "url": "https://github.com/PaidSync/google-ads-mcp",
+    "source": "github"
+  },
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.paidsync.ai/mcp"
+      "url": "https://mcp.paidsync.ai/mcp/google-ads"
     }
   ]
 }
