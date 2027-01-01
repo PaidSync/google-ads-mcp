@@ -42,7 +42,7 @@ More: [examples/prompts.md](./examples/prompts.md).
 
 These apply in every app. They are defaults, not locks: the assistant can change a live campaign when you ask.
 
-- **Preview first.** All 70 change tools return a preview by default (`dry_run`) and change nothing until a second, explicit call.
+- **Preview first.** All 70 change tools return a preview by default and change nothing until `dry_run` is set to false.
 - **Confirmation.** Pausing, enabling, removing and budget changes also refuse to run without `confirm_destructive`. A daily budget change of more than 50% needs one more confirmation.
 - **Safe starting state.** New campaigns start paused.
 - **Your app's own question.** Keep it on for tools that spend money.

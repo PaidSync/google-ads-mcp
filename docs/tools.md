@@ -6,7 +6,7 @@ Address: `https://mcp.paidsync.ai/mcp/google-ads`
 
 Counted on 1 January 2027 from the server version that was live that day. ChatGPT gets a shorter list (76 tools). The list your client shows is the live one and wins if this page disagrees.
 
-Kind: `read` changes nothing. `change` writes to the platform. `connection` signs in, picks the account or reports a problem to PaidSync. Preview first: `yes` means the tool shows what it would do and sends nothing until it is called again to apply.
+Kind: `read` changes nothing. `change` writes to the platform. `connection` signs in, picks the account or reports a problem to PaidSync. Preview first: `yes` means the tool, by default, shows what it would do and sends nothing until a call tells it to apply.
 
 ## Connection and accounts
 
